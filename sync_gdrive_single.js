@@ -200,6 +200,11 @@ async function run() {
   socialScreenshots.insta.sort((a,b) => a.name.localeCompare(b.name));
   socialScreenshots.tiktok.sort((a,b) => a.name.localeCompare(b.name));
 
+  if (mediaItems.length === 0) {
+    console.error('[Sync] Ошибка: Google Диск вернул 0 работ. Файл videos.json НЕ перезаписан.');
+    process.exit(1);
+  }
+
   const result = {
     avatarUrl: avatarUrl,
     socialScreenshots: socialScreenshots,
